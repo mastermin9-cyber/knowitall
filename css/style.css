@@ -1,0 +1,341 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0a0e17;
+  color: #e0e6ed;
+  min-height: 100vh;
+}
+
+/* App Container */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-size: 2.4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #c89b3c, #f0e6d2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+.subtitle {
+  color: #5b6370;
+  font-size: 0.95rem;
+  margin-top: 8px;
+}
+
+/* Search */
+.search-box {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1.05rem;
+  border: 2px solid #1e2a3a;
+  border-radius: 12px;
+  background: #111825;
+  color: #e0e6ed;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input::placeholder {
+  color: #3d4a5c;
+}
+
+.search-input:focus {
+  border-color: #c89b3c;
+  box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.15);
+}
+
+/* Autocomplete */
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #151d2b;
+  border: 1px solid #1e2a3a;
+  border-radius: 10px;
+  margin-top: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 100;
+  display: none;
+}
+
+.autocomplete-list.active {
+  display: block;
+}
+
+.autocomplete-item {
+  padding: 12px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.15s;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.selected {
+  background: #1a2536;
+}
+
+.autocomplete-item img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.autocomplete-item .champ-name {
+  font-weight: 600;
+}
+
+.autocomplete-item .champ-role {
+  color: #5b6370;
+  font-size: 0.85rem;
+  margin-left: auto;
+}
+
+/* Result */
+.result {
+  animation: fadeIn 0.3s ease;
+}
+
+.result.hidden,
+.no-result.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Enemy Info */
+.enemy-info {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: linear-gradient(135deg, #1a1225, #1e1530);
+  border: 1px solid #2d2040;
+  border-radius: 14px;
+}
+
+.enemy-info img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid #c89b3c;
+  margin-bottom: 10px;
+}
+
+.enemy-info .enemy-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ff4655;
+}
+
+.enemy-info .enemy-role {
+  color: #5b6370;
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.enemy-info .section-label {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: #c89b3c;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Counter Cards */
+.counter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.counter-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #111825;
+  border: 1px solid #1e2a3a;
+  border-radius: 12px;
+  transition: border-color 0.2s, transform 0.15s;
+  cursor: default;
+}
+
+.counter-card:hover {
+  border-color: #2a3a4f;
+  transform: translateX(4px);
+}
+
+.counter-card .rank {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #c89b3c;
+  min-width: 32px;
+  text-align: center;
+}
+
+.counter-card .rank.rank-1 { color: #f0e6d2; }
+.counter-card .rank.rank-2 { color: #c89b3c; }
+.counter-card .rank.rank-3 { color: #785a28; }
+
+.counter-card img {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #1e2a3a;
+}
+
+.counter-card .info {
+  flex: 1;
+}
+
+.counter-card .counter-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.counter-card .counter-tip {
+  color: #5b6370;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.counter-card .win-rate {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #4caf50;
+  white-space: nowrap;
+}
+
+/* Champion Grid (초기 화면) */
+.champion-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.champion-grid.hidden {
+  display: none;
+}
+
+.grid-champ {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.grid-champ:hover {
+  background: #151d2b;
+  transform: translateY(-2px);
+}
+
+.grid-champ img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #1e2a3a;
+  transition: border-color 0.2s;
+}
+
+.grid-champ:hover img {
+  border-color: #c89b3c;
+}
+
+.grid-champ .name {
+  font-size: 0.75rem;
+  color: #5b6370;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80px;
+}
+
+/* No Result */
+.no-result {
+  text-align: center;
+  padding: 40px 20px;
+  color: #3d4a5c;
+}
+
+/* Footer */
+.footer {
+  margin-top: auto;
+  padding-top: 40px;
+  text-align: center;
+  color: #2a3040;
+  font-size: 0.8rem;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2a3a;
+  border-radius: 3px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .app {
+    padding: 24px 16px;
+  }
+  .logo {
+    font-size: 1.8rem;
+  }
+  .counter-card {
+    padding: 14px 14px;
+    gap: 12px;
+  }
+  .counter-card img {
+    width: 42px;
+    height: 42px;
+  }
+  .champion-grid {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  }
+}
